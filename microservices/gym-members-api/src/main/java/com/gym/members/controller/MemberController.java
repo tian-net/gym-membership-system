@@ -18,6 +18,7 @@ public class MemberController {
 
     private final MemberService memberService;
     private final PlanClient planClient;
+    private final MeterRegistry meterRegistry;
     private final Counter membersRegisteredCounter;
     private final Timer registrationTimer;
     private final Counter registrationErrorsCounter;
@@ -25,6 +26,7 @@ public class MemberController {
     public MemberController(MemberService memberService, PlanClient planClient, MeterRegistry meterRegistry) {
         this.memberService = memberService;
         this.planClient = planClient;
+        this.meterRegistry = meterRegistry;
 
         this.membersRegisteredCounter = Counter.builder("gym.members.registered.total")
                 .description("Total de miembros registrados")
@@ -68,7 +70,7 @@ public class MemberController {
 
     @PostMapping("/members")
     public ResponseEntity<?> registerMember(@RequestBody Map<String, Object> request) {
-        Timer.Sample sample = Timer.start(registrationTimer.getMeterRegistry());
+        Timer.Sample sample = Timer.start(meterRegistry);
 
         String name = (String) request.get("name");
         String email = (String) request.get("email");

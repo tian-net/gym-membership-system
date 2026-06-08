@@ -221,3 +221,13 @@ kubectl get pods -n gym-system
 
 ### 4. Alerta en estado FIRING
 ![Alerta FIRING](ruta/a/captura-alerta.png)
+
+---
+
+## Referencias
+
+- **Spring Initializr**: https://start.spring.io — Generacion de proyectos Spring Boot.
+- **Documentacion de Micrometer**: https://docs.micrometer.io/micrometer/reference/concepts/meters.html — Tipos de medidores (Counter, Gauge, Timer, Summary).
+- **kube-prometheus-stack (Helm)**: https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack — Parametros del values.yaml.
+- **ServiceMonitor CRD**: https://doc.crds.dev/github.com/prometheus-operator/prometheus-operator/monitoring.coreos.com/ServiceMonitor/v1 — Documentacion del CRD.
+- **PromQL Cheatsheet**: https://promql.fyi/ — Referencia rapida de consultas PromQL.

@@ -16,6 +16,7 @@ import java.util.List;
 public class PlanController {
 
     private final PlanService planService;
+    private final MeterRegistry meterRegistry;
     private final Counter plansCreatedCounter;
     private final Timer planRequestTimer;
     private final Counter requestCounter;
@@ -25,6 +26,7 @@ public class PlanController {
 
     public PlanController(PlanService planService, MeterRegistry meterRegistry) {
         this.planService = planService;
+        this.meterRegistry = meterRegistry;
 
         this.plansCreatedCounter = Counter.builder("gym.plans.created.total")
                 .description("Total de planes creados")
@@ -71,7 +73,7 @@ public class PlanController {
     public ResponseEntity<List<Plan>> getAllPlans() {
         requestCounter.increment();
         simulateDelay();
-        Timer.Sample sample = Timer.start(planRequestTimer.getMeterRegistry());
+        Timer.Sample sample = Timer.start(meterRegistry);
         List<Plan> plans = planService.getAllPlans();
         sample.stop(planRequestTimer);
         return ResponseEntity.ok(plans);
@@ -81,7 +83,7 @@ public class PlanController {
     public ResponseEntity<Plan> getPlan(@PathVariable Long id) {
         requestCounter.increment();
         simulateDelay();
-        Timer.Sample sample = Timer.start(planRequestTimer.getMeterRegistry());
+        Timer.Sample sample = Timer.start(meterRegistry);
         Plan plan = planService.getPlan(id);
         sample.stop(planRequestTimer);
         if (plan == null) {

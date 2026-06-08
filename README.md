@@ -149,3 +149,11 @@ Activar delay artificial en gym-plans-api via env var.
 
 ### Casuistica 3 — Plan Desactivado
 Desactivar un plan mientras un miembro intenta registrarse.
+
+## Referencias
+
+- **Spring Initializr** — https://start.spring.io — Para generar la estructura base del proyecto Spring Boot.
+- **Documentacion oficial de Micrometer** — https://docs.micrometer.io/micrometer/reference/concepts/meters.html — Tipos de medidores (Counter, Gauge, Timer) y configuracion.
+- **Repositorio kube-prometheus-stack en Helm** — https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack — Parametros del values.yaml para configurar Prometheus, Grafana y AlertManager.
+- **Documentacion del ServiceMonitor CRD** — https://doc.crds.dev/github.com/prometheus-operator/prometheus-operator/monitoring.coreos.com/ServiceMonitor/v1 — Definicion del recurso ServiceMonitor del Prometheus Operator.
+- **Cheatsheet de PromQL** — https://promql.fyi/ — Guia rapida de consultas PromQL.
