@@ -1,0 +1,19 @@
+grafana:
+  adminPassword: "gymadmin123"
+  service:
+    type: NodePort
+    nodePort: 30300
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    serviceMonitorNamespaceSelector:
+      matchLabels: {}
+    serviceMonitorSelector:
+      matchLabels: {}
+    retention: 15d
+  service:
+    type: NodePort
+    nodePort: 30200
+alertmanager:
+  enabled: true
