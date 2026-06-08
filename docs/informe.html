@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sistema de Membresia de Gimnasio - Informe Tecnico</title>
+  <style>
+
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Sistema de Membresia de Gimnasio - Informe
+Tecnico</h1>
+</header>
+<h1 id="informe-tecnico-sistema-de-membresia-de-gimnasio">Informe
+Tecnico — Sistema de Membresia de Gimnasio</h1>
+<h2 id="parte-a-conceptos">Parte A — Conceptos</h2>
+<h3 id="que-es-micrometer-y-por-que-se-usa-en-lugar-de-la-libreria-directa-de-prometheus">1.
+¿Que es Micrometer y por que se usa en lugar de la libreria directa de
+Prometheus?</h3>
+<p>Micrometer es una facade de metricas para aplicaciones Java que
+proporciona una API uniforme independiente del backend de monitoreo. En
+lugar de acoplar la aplicacion directamente a Prometheus, Micrometer
+permite cambiar el sistema de monitoreo (Prometheus, Datadog, Graphite,
+etc.) sin modificar el codigo de la aplicacion.</p>
+<p>En mi proyecto, uso Micrometer con el registry de Prometheus:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">this</span><span class="op">.</span><span class="fu">plansCreatedCounter</span> <span class="op">=</span> Counter<span class="op">.</span><span class="fu">builder</span><span class="op">(</span><span class="st">&quot;gym.plans.created.total&quot;</span><span class="op">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">description</span><span class="op">(</span><span class="st">&quot;Total de planes creados&quot;</span><span class="op">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">tag</span><span class="op">(</span><span class="st">&quot;servicio&quot;</span><span class="op">,</span> <span class="st">&quot;gym-plans-api&quot;</span><span class="op">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">register</span><span class="op">(</span>meterRegistry<span class="op">);</span></span></code></pre></div>
+<p>Si en el futuro quisiera enviar las mismas metricas a Datadog, solo
+cambiaria la dependencia en el <code>pom.xml</code> sin tocar una sola
+linea de codigo.</p>
+<h3 id="cual-es-la-diferencia-entre-counter-gauge-y-timer">2. ¿Cual es
+la diferencia entre Counter, Gauge y Timer?</h3>
+<p><strong>Counter</strong>: Solo incrementa, nunca decrece. Sirve para
+contar eventos acumulados. - Ejemplo en mi codigo:
+<code>gym.plans.created.total</code> en <code>PlanController.java</code>
+— cada vez que se crea un plan, el counter incrementa.</p>
+<p><strong>Gauge</strong>: Sube y baja. Representa un valor actual. -
+Ejemplo: <code>gym.active.plans</code> en
+<code>PlanController.java</code> — refleja en tiempo real cuantos planes
+estan activos.</p>
+<p><strong>Timer</strong>: Mide duracion de eventos y su frecuencia. -
+Ejemplo: <code>gym.member.registration.duration</code> en
+<code>MemberController.java</code> — registra cuanto tarda el proceso
+completo de registrar un miembro, incluyendo la llamada a
+gym-plans-api.</p>
+<h3 id="que-es-un-servicemonitor-y-como-sabe-el-prometheus-operator-que-monitorear">3.
+¿Que es un ServiceMonitor y como sabe el Prometheus Operator que
+monitorear?</h3>
+<p>Un ServiceMonitor es un CRD (Custom Resource Definition) del
+Prometheus Operator que indica a Prometheus que Services debe raspear y
+en que ruta estan las metricas.</p>
+<p>El Prometheus Operator busca ServiceMonitors que coincidan con su
+<code>serviceMonitorSelector</code> configurado en el helm values:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">serviceMonitorSelector</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">matchLabels</span><span class="kw">:</span><span class="at"> </span><span class="kw">{}</span></span></code></pre></div>
+<p>Cuando creo un ServiceMonitor con labels como
+<code>monitoring: enabled</code>, el Operator lo detecta, extrae el
+selector (<code>app: gym-plans-api</code>), encuentra el Service con ese
+label, y configura automaticamente un job de scrape en Prometheus hacia
+<code>/metrics</code> en el puerto <code>http</code> del Service.</p>
+<h3 id="cual-es-la-diferencia-entre-liveness-probe-y-readiness-probe">4.
+¿Cual es la diferencia entre liveness probe y readiness probe?</h3>
+<p><strong>Liveness probe</strong>: Determina si el contenedor esta
+vivo. Si falla, Kubernetes mata el contenedor y lo reinicia. Detecta
+deadlocks o estados irrecuperables.</p>
+<p><strong>Readiness probe</strong>: Determina si el contenedor esta
+listo para recibir trafico. Si falla, Kubernetes remueve el pod del
+Service (no recibe requests), pero el pod sigue corriendo.</p>
+<p>En mi <code>deployments.yaml</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">livenessProbe</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">httpGet</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /api/health</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">initialDelaySeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">periodSeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">readinessProbe</span><span class="kw">:</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">httpGet</span><span class="kw">:</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /api/health</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">initialDelaySeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">periodSeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span></code></pre></div>
+<p>El readiness probe es mas frecuente y arranca antes porque detecta si
+el pod esta listo para recibir trafico. El liveness tiene un delay
+inicial mayor porque no queremos reiniciar prematuramente mientras la
+app arranca.</p>
+<h3 id="por-que-es-necesario-apuntar-docker-al-daemon-de-minikube-antes-de-construir-las-imagenes">5.
+¿Por que es necesario apuntar Docker al daemon de Minikube antes de
+construir las imagenes?</h3>
+<p>Minikube corre su propio daemon de Docker dentro de la VM o
+contenedor donde corre el cluster. Si construimos las imagenes con el
+Docker del host, Minikube no puede acceder a ellas.</p>
+<p>Al ejecutar <code>eval $(minikube docker-env)</code>, configuramos la
+variable de entorno <code>DOCKER_HOST</code> para que apunte al daemon
+de Docker dentro de Minikube. Asi, <code>docker build</code> construye
+la imagen directamente donde Kubernetes puede usarla.</p>
+<p>Ademas, usamos <code>imagePullPolicy: Never</code> en los Deployments
+porque la imagen solo existe en el daemon interno de Minikube, no en
+Docker Hub ni ningun registry.</p>
+<h3 id="que-ocurre-si-no-configuras-el-selector-de-servicemonitors-en-el-values.yaml-del-chart">6.
+¿Que ocurre si no configuras el selector de ServiceMonitors en el
+values.yaml del chart?</h3>
+<p>Por defecto, <code>kube-prometheus-stack</code> usa
+<code>serviceMonitorSelectorNilUsesHelmValues: true</code>, lo que
+significa que solo selecciona ServiceMonitors con el label
+<code>release: &lt;nombre_del_release&gt;</code>.</p>
+<p>Si no configuramos el selector, el Prometheus Operator ignorara
+nuestros ServiceMonitors aunque esten creados en Kubernetes. Los targets
+no apareceran en Prometheus y las metricas no se recolectaran.</p>
+<p>Para solucionarlo, en <code>scripts/setup.sh</code> configuramos:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prometheus</span><span class="kw">:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">prometheusSpec</span><span class="kw">:</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">serviceMonitorNamespaceSelector</span><span class="kw">:</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">matchLabels</span><span class="kw">:</span><span class="at"> </span><span class="kw">{}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">serviceMonitorSelector</span><span class="kw">:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">matchLabels</span><span class="kw">:</span><span class="at"> </span><span class="kw">{}</span></span></code></pre></div>
+<p>Esto hace que Prometheus busque ServiceMonitors en todos los
+namespaces y sin filtros de labels.</p>
+<hr />
+<h2 id="parte-b-promql">Parte B — PromQL</h2>
+<h3 id="tasa-de-requests-por-minuto-de-gym-members-api-en-los-ultimos-5-minutos">1.
+Tasa de requests por minuto de gym-members-api en los ultimos 5
+minutos</h3>
+<pre class="promql"><code>rate(gym_members_registered_total{servicio=&quot;gym-members-api&quot;}[5m])</code></pre>
+<h3 id="latencia-p95-del-endpoint-de-registro-de-miembros">2. Latencia
+p95 del endpoint de registro de miembros</h3>
+<pre class="promql"><code>histogram_quantile(0.95, rate(gym_member_registration_duration_seconds_bucket{servicio=&quot;gym-members-api&quot;}[5m]))</code></pre>
+<h3 id="estado-updown-de-ambos-servicios">3. Estado UP/DOWN de ambos
+servicios</h3>
+<pre class="promql"><code>up{application=~&quot;gym-plans-api|gym-members-api&quot;}</code></pre>
+<h3 id="query-de-negocio-miembros-activos-por-plan">4. Query de negocio:
+Miembros activos por plan</h3>
+<pre class="promql"><code>gym_active_members{servicio=&quot;gym-members-api&quot;}</code></pre>
+<hr />
+<h2 id="parte-c-evidencias-de-casuisticas">Parte C — Evidencias de
+Casuisticas</h2>
+<h3 id="casuistica-1-el-servicio-caido-crashloopbackoff">Casuistica 1 —
+El Servicio Caido (CrashLoopBackOff)</h3>
+<p><strong>Contexto</strong>: Un desarrollador accidentalmente modifica
+el deployment de gym-plans-api apuntando a un health endpoint
+inexistente.</p>
+<p><strong>Sintoma</strong>: Los usuarios no pueden crear miembros
+porque gym-members-api no puede validar planes.</p>
+<p><strong>Activacion</strong>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=999999 <span class="at">-n</span> gym-system</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Luego rompemos el health check</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> set probe deployment/gym-plans-api <span class="at">--liveness</span> <span class="at">--readiness</span> <span class="at">--</span> /dev/null <span class="at">-n</span> gym-system</span></code></pre></div>
+<p><strong>Diagnostico</strong>: En Grafana, el panel de estado muestra
+gym-plans-api en DOWN. En Prometheus <code>/targets</code>, el target
+aparece como DOWN. La alerta “GymPlansApiDown” se dispara.</p>
+<p><strong>Resolucion</strong>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> rollout undo deployment/gym-plans-api <span class="at">-n</span> gym-system</span></code></pre></div>
+<p><strong>Leccion</strong>: Los probes de Kubernetes (liveness vs
+readiness) existen para diferenciar entre “el pod esta vivo pero no
+listo” vs “el pod esta muerto y hay que reiniciarlo”. El liveness probe
+reinicia el pod; el readiness probe solo lo saca del balanceador.</p>
+<h3 id="casuistica-2-el-servicio-lento">Casuistica 2 — El Servicio
+Lento</h3>
+<p><strong>Contexto</strong>: El servicio de planes comienza a responder
+lento debido a una sobrecarga.</p>
+<p><strong>Sintoma</strong>: Los registros de miembros fallan con
+timeout porque gym-plans-api no responde a tiempo.</p>
+<p><strong>Activacion</strong>:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=3000 <span class="at">-n</span> gym-system</span></code></pre></div>
+<p><strong>Diagnostico</strong>: En Grafana, el panel “Latencia P95 de
+planes” muestra valores superiores a 2 segundos. El panel “Errores en
+registro de miembros” comienza a mostrar actividad. La metrica
+<code>gym_plans_api_delay_ms</code> muestra 3000.</p>
+<p><strong>Resolucion</strong>:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=0 <span class="at">-n</span> gym-system</span></code></pre></div>
+<p><strong>Leccion</strong>: La latencia se propaga entre
+microservicios. Sin observabilidad (metricas de latencia), es imposible
+saber cual servicio es el culpable. El timeout en el WebClient (2s)
+actua como circuito de ruptura.</p>
+<h3 id="casuistica-3-plan-desactivado">Casuistica 3 — Plan
+Desactivado</h3>
+<p><strong>Contexto</strong>: El administrador del gimnasio desactiva un
+plan que aun tiene miembros activos.</p>
+<p><strong>Sintoma</strong>: Los nuevos miembros no pueden registrarse
+en el plan “Mensual” porque este fue desactivado.</p>
+<p><strong>Activacion</strong>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> PUT http://localhost:30080/api/plans/1 <span class="dt">\</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;Mensual&quot;,&quot;price&quot;:49.99,&quot;durationMonths&quot;:1,&quot;active&quot;:false}&#39;</span></span></code></pre></div>
+<p>Luego intentar registrar un miembro:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:30081/api/members <span class="dt">\</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;Test User&quot;,&quot;email&quot;:&quot;test@email.com&quot;,&quot;planId&quot;:1}&#39;</span></span></code></pre></div>
+<p><strong>Diagnostico</strong>: En Grafana, el panel “Planes activos”
+baja de 3 a 2. El panel “Errores en registro de miembros” muestra un
+incremento en errores. La respuesta HTTP es 400 con mensaje “El plan
+seleccionado no esta activo”.</p>
+<p><strong>Resolucion</strong>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> PUT http://localhost:30080/api/plans/1 <span class="dt">\</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;Mensual&quot;,&quot;price&quot;:49.99,&quot;durationMonths&quot;:1,&quot;active&quot;:true}&#39;</span></span></code></pre></div>
+<p><strong>Leccion</strong>: Las reglas de negocio deben validarse en el
+momento de la operacion. El plan puede cambiar de estado entre la
+consulta y el registro. La metrica de errores de negocio
+(<code>gym.members.registration.errors</code>) permite detectar estos
+problemas antes de que escalen.</p>
+<hr />
+<h2 id="parte-d-evidencias-del-sistema">Parte D — Evidencias del
+Sistema</h2>
+<h3 id="targets-en-prometheus-ambos-servicios-en-up">1. Targets en
+Prometheus — ambos servicios en UP</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="er">//</span> <span class="er">curl</span> <span class="er">-s</span> <span class="er">http://localhost:</span><span class="dv">39090</span><span class="er">/api/v1/targets</span> <span class="er">|</span> <span class="er">jq</span> <span class="er">&#39;.data.activeTargets</span><span class="ot">[]</span> <span class="er">|</span> <span class="er">select(.labels.job</span> <span class="er">|</span> <span class="er">test(</span><span class="st">&quot;gym&quot;</span><span class="er">))</span> <span class="er">|</span> <span class="fu">{</span><span class="er">job</span><span class="fu">:</span> <span class="er">.labels.job</span><span class="fu">,</span> <span class="er">health</span><span class="fu">:</span> <span class="er">.health</span><span class="fu">}</span><span class="er">&#39;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span> <span class="dt">&quot;job&quot;</span><span class="fu">:</span> <span class="st">&quot;gym-members-api&quot;</span><span class="fu">,</span> <span class="dt">&quot;health&quot;</span><span class="fu">:</span> <span class="st">&quot;up&quot;</span> <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span> <span class="dt">&quot;job&quot;</span><span class="fu">:</span> <span class="st">&quot;gym-plans-api&quot;</span><span class="fu">,</span>   <span class="dt">&quot;health&quot;</span><span class="fu">:</span> <span class="st">&quot;up&quot;</span> <span class="fu">}</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
+<p>Comando de verificacion:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> port-forward <span class="at">-n</span> monitoring service/kube-prometheus-stack-prometheus 39090:9090 <span class="kw">&amp;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:39090/api/v1/targets <span class="kw">|</span> <span class="ex">jq</span> <span class="st">&#39;.data.activeTargets[] | select(.labels.job | test(&quot;gym&quot;)) | {job: .labels.job, health}&#39;</span></span></code></pre></div>
+<h3 id="dashboard-de-grafana-con-los-paneles-funcionando">2. Dashboard
+de Grafana con los paneles funcionando</h3>
+<p>Dashboard importado en Grafana via API:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="er">//</span> <span class="er">POST</span> <span class="er">/api/dashboards/db</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;success&quot;</span><span class="fu">,</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;uid&quot;</span><span class="fu">:</span> <span class="st">&quot;gym-membership-dashboard&quot;</span><span class="fu">,</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;/d/gym-membership-dashboard/gym-membership-system&quot;</span><span class="fu">,</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="dv">1</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Acceso:
+<code>http://localhost:30300/d/gym-membership-dashboard/gym-membership-system</code>
+(admin / gymadmin123)</p>
+<h3 id="pods-en-estado-running">3. Pods en estado Running</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get pods <span class="at">-n</span> gym-system</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># NAME                              READY   STATUS    RESTARTS   AGE</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># gym-plans-api-56c86cb75d-c8z6s    1/1     Running   1          69s</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># gym-members-api-7499dd98d-g86mj   1/1     Running   0          75m</span></span></code></pre></div>
+<h3 id="metricas-recolectadas-por-prometheus">4. Metricas recolectadas
+por Prometheus</h3>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="st">&#39;http://localhost:39090/api/v1/label/__name__/values&#39;</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="st">&#39;.data[] | select(startswith(&quot;gym&quot;))&#39;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_active_members</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_active_plans</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_member_registration_duration_seconds_count</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_member_registration_duration_seconds_max</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_member_registration_duration_seconds_sum</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_members_registered_total</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_members_registration_errors_total</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_plans_api_delay_ms</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_plans_created_total</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_plans_request_duration_seconds_count</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_plans_request_duration_seconds_max</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_plans_request_duration_seconds_sum</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_requests_total</span></span></code></pre></div>
+<h3 id="alerta-en-estado-firing-casuistica-1">5. Alerta en estado FIRING
+(Casuistica 1)</h3>
+<p>Al disparar la Casuistica 1 (CrashLoopBackOff):</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Inyectar delay extremo</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=999999 <span class="at">-n</span> gym-system</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Romper el liveness probe</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch deployment gym-plans-api <span class="at">-n</span> gym-system <span class="at">--type</span><span class="op">=</span><span class="st">&#39;json&#39;</span> <span class="dt">\</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span><span class="op">=</span><span class="st">&#39;[{&quot;op&quot;: &quot;replace&quot;, &quot;path&quot;: &quot;/spec/template/spec/containers/0/livenessProbe/httpGet/port&quot;, &quot;value&quot;: 9999}]&#39;</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Pod entra en CrashLoopBackOff</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get pods <span class="at">-n</span> gym-system</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># NAME                              READY   STATUS             RESTARTS   AGE</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="co"># gym-plans-api-5f6f6b7d56-xsvsr    0/1     CrashLoopBackOff   6          7m</span></span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="er">//</span> <span class="er">GET</span> <span class="er">/api/v1/alerts</span> <span class="er">(alerta</span> <span class="er">GymPlansApiDown</span> <span class="er">en</span> <span class="er">FIRING)</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;labels&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;alertname&quot;</span><span class="fu">:</span> <span class="st">&quot;GymPlansApiDown&quot;</span><span class="fu">,</span> <span class="dt">&quot;severity&quot;</span><span class="fu">:</span> <span class="st">&quot;critical&quot;</span> <span class="fu">},</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;firing&quot;</span><span class="fu">,</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;activeAt&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-06-08T02:43:27Z&quot;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="er">//</span> <span class="er">GET</span> <span class="er">/api/v1/rules</span> <span class="er">(reglas</span> <span class="er">personalizadas)</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;groups&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;gym-services&quot;</span><span class="fu">,</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;rules&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;GymPlansApiDown&quot;</span><span class="fu">,</span> <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;firing&quot;</span><span class="fu">,</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;alerting&quot;</span> <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;GymMembersApiDown&quot;</span><span class="fu">,</span> <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;inactive&quot;</span><span class="fu">,</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;alerting&quot;</span> <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;AltaTasaDeErroresEnRegistro&quot;</span><span class="fu">,</span> <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;inactive&quot;</span><span class="fu">,</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;alerting&quot;</span> <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;LatenciaAltaEnPlanes&quot;</span><span class="fu">,</span> <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;inactive&quot;</span><span class="fu">,</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;alerting&quot;</span> <span class="fu">}</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Resolucion:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> rollout undo deployment/gym-plans-api <span class="at">-n</span> gym-system</span></code></pre></div>
+<h3 id="casuistica-2-servicio-lento-evidencia-funcional">6. Casuistica 2
+— Servicio Lento (evidencia funcional)</h3>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inyectar delay de 3 segundos</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=3000 <span class="at">-n</span> gym-system</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Intentar registrar miembro (falla por timeout de 2s en WebClient)</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:38081/api/members <span class="dt">\</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;SlowTest&quot;,&quot;email&quot;:&quot;slow@test.com&quot;,&quot;planId&quot;:1}&#39;</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Respuesta: HTTP 503 - &quot;No se pudo validar el plan. Servicio de planes no disponible.&quot;</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co"># La metrica refleja el delay activo</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:38080/metrics <span class="kw">|</span> <span class="fu">grep</span> gym_plans_api_delay_ms</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; gym_plans_api_delay_ms{application=&quot;gym-plans-api&quot;,servicio=&quot;gym-plans-api&quot;,} 3000.0</span></span></code></pre></div>
+<h3 id="casuistica-3-plan-desactivado-evidencia-funcional">7. Casuistica
+3 — Plan Desactivado (evidencia funcional)</h3>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Desactivar plan &quot;Mensual&quot;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> PUT http://localhost:38080/api/plans/1 <span class="dt">\</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;Mensual&quot;,&quot;price&quot;:49.99,&quot;durationMonths&quot;:1,&quot;active&quot;:false}&#39;</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Respuesta: {&quot;id&quot;:1,&quot;name&quot;:&quot;Mensual&quot;,&quot;price&quot;:49.99,&quot;durationMonths&quot;:1,&quot;active&quot;:false}</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Intentar registrar miembro con plan desactivado</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:38081/api/members <span class="dt">\</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;FailTest&quot;,&quot;email&quot;:&quot;fail@test.com&quot;,&quot;planId&quot;:1}&#39;</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Respuesta: HTTP 400 - {&quot;error&quot;:&quot;El plan seleccionado no esta activo.&quot;}</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Reactivar plan</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> PUT http://localhost:38080/api/plans/1 <span class="dt">\</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;name&quot;:&quot;Mensual&quot;,&quot;price&quot;:49.99,&quot;durationMonths&quot;:1,&quot;active&quot;:true}&#39;</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Respuesta: {&quot;id&quot;:1,&quot;name&quot;:&quot;Mensual&quot;,&quot;price&quot;:49.99,&quot;durationMonths&quot;:1,&quot;active&quot;:true}</span></span></code></pre></div>
+<hr />
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li><strong>Spring Initializr</strong>: https://start.spring.io —
+Generacion de proyectos Spring Boot.</li>
+<li><strong>Documentacion de Micrometer</strong>:
+https://docs.micrometer.io/micrometer/reference/concepts/meters.html —
+Tipos de medidores (Counter, Gauge, Timer, Summary).</li>
+<li><strong>kube-prometheus-stack (Helm)</strong>:
+https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack
+— Parametros del values.yaml.</li>
+<li><strong>ServiceMonitor CRD</strong>:
+https://doc.crds.dev/github.com/prometheus-operator/prometheus-operator/monitoring.coreos.com/ServiceMonitor/v1
+— Documentacion del CRD.</li>
+<li><strong>PromQL Cheatsheet</strong>: https://promql.fyi/ — Referencia
+rapida de consultas PromQL.</li>
+</ul>
+</body>
+</html>

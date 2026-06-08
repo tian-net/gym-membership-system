@@ -203,24 +203,151 @@ curl -X PUT http://localhost:30080/api/plans/1 \
 
 ## Parte D — Evidencias del Sistema
 
-*(Las capturas de pantalla deben insertarse aqui al completar el despliegue)*
-
 ### 1. Targets en Prometheus — ambos servicios en UP
-![Prometheus Targets](ruta/a/captura-targets.png)
+
+```json
+// curl -s http://localhost:39090/api/v1/targets | jq '.data.activeTargets[] | select(.labels.job | test("gym")) | {job: .labels.job, health: .health}'
+[
+  { "job": "gym-members-api", "health": "up" },
+  { "job": "gym-plans-api",   "health": "up" }
+]
+```
+
+Comando de verificacion:
+```bash
+kubectl port-forward -n monitoring service/kube-prometheus-stack-prometheus 39090:9090 &
+curl -s http://localhost:39090/api/v1/targets | jq '.data.activeTargets[] | select(.labels.job | test("gym")) | {job: .labels.job, health}'
+```
 
 ### 2. Dashboard de Grafana con los paneles funcionando
-![Grafana Dashboard](ruta/a/captura-dashboard.png)
+
+Dashboard importado en Grafana via API:
+
+```json
+// POST /api/dashboards/db
+{
+  "status": "success",
+  "uid": "gym-membership-dashboard",
+  "url": "/d/gym-membership-dashboard/gym-membership-system",
+  "version": 1
+}
+```
+
+Acceso: `http://localhost:30300/d/gym-membership-dashboard/gym-membership-system` (admin / gymadmin123)
 
 ### 3. Pods en estado Running
+
 ```bash
 kubectl get pods -n gym-system
 # NAME                              READY   STATUS    RESTARTS   AGE
-# gym-plans-api-xxxxxxxxxx-xxxxx    1/1     Running   0          5m
-# gym-members-api-xxxxxxxxxx-xxxxx  1/1     Running   0          5m
+# gym-plans-api-56c86cb75d-c8z6s    1/1     Running   1          69s
+# gym-members-api-7499dd98d-g86mj   1/1     Running   0          75m
 ```
 
-### 4. Alerta en estado FIRING
-![Alerta FIRING](ruta/a/captura-alerta.png)
+### 4. Metricas recolectadas por Prometheus
+
+```bash
+curl -s 'http://localhost:39090/api/v1/label/__name__/values' | jq '.data[] | select(startswith("gym"))'
+# => gym_active_members
+# => gym_active_plans
+# => gym_member_registration_duration_seconds_count
+# => gym_member_registration_duration_seconds_max
+# => gym_member_registration_duration_seconds_sum
+# => gym_members_registered_total
+# => gym_members_registration_errors_total
+# => gym_plans_api_delay_ms
+# => gym_plans_created_total
+# => gym_plans_request_duration_seconds_count
+# => gym_plans_request_duration_seconds_max
+# => gym_plans_request_duration_seconds_sum
+# => gym_requests_total
+```
+
+### 5. Alerta en estado FIRING (Casuistica 1)
+
+Al disparar la Casuistica 1 (CrashLoopBackOff):
+
+```bash
+# 1. Inyectar delay extremo
+kubectl set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=999999 -n gym-system
+
+# 2. Romper el liveness probe
+kubectl patch deployment gym-plans-api -n gym-system --type='json' \
+  -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/livenessProbe/httpGet/port", "value": 9999}]'
+
+# 3. Pod entra en CrashLoopBackOff
+kubectl get pods -n gym-system
+# NAME                              READY   STATUS             RESTARTS   AGE
+# gym-plans-api-5f6f6b7d56-xsvsr    0/1     CrashLoopBackOff   6          7m
+```
+
+```json
+// GET /api/v1/alerts (alerta GymPlansApiDown en FIRING)
+{
+  "labels": { "alertname": "GymPlansApiDown", "severity": "critical" },
+  "state": "firing",
+  "activeAt": "2026-06-08T02:43:27Z"
+}
+```
+
+```json
+// GET /api/v1/rules (reglas personalizadas)
+{
+  "groups": [{
+    "name": "gym-services",
+    "rules": [
+      { "name": "GymPlansApiDown", "state": "firing", "type": "alerting" },
+      { "name": "GymMembersApiDown", "state": "inactive", "type": "alerting" },
+      { "name": "AltaTasaDeErroresEnRegistro", "state": "inactive", "type": "alerting" },
+      { "name": "LatenciaAltaEnPlanes", "state": "inactive", "type": "alerting" }
+    ]
+  }]
+}
+```
+
+Resolucion:
+```bash
+kubectl rollout undo deployment/gym-plans-api -n gym-system
+```
+
+### 6. Casuistica 2 — Servicio Lento (evidencia funcional)
+
+```bash
+# Inyectar delay de 3 segundos
+kubectl set env deployment/gym-plans-api ARTIFICIAL_DELAY_MS=3000 -n gym-system
+
+# Intentar registrar miembro (falla por timeout de 2s en WebClient)
+curl -X POST http://localhost:38081/api/members \
+  -H "Content-Type: application/json" \
+  -d '{"name":"SlowTest","email":"slow@test.com","planId":1}'
+# Respuesta: HTTP 503 - "No se pudo validar el plan. Servicio de planes no disponible."
+
+# La metrica refleja el delay activo
+curl -s http://localhost:38080/metrics | grep gym_plans_api_delay_ms
+# => gym_plans_api_delay_ms{application="gym-plans-api",servicio="gym-plans-api",} 3000.0
+```
+
+### 7. Casuistica 3 — Plan Desactivado (evidencia funcional)
+
+```bash
+# Desactivar plan "Mensual"
+curl -X PUT http://localhost:38080/api/plans/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Mensual","price":49.99,"durationMonths":1,"active":false}'
+# Respuesta: {"id":1,"name":"Mensual","price":49.99,"durationMonths":1,"active":false}
+
+# Intentar registrar miembro con plan desactivado
+curl -X POST http://localhost:38081/api/members \
+  -H "Content-Type: application/json" \
+  -d '{"name":"FailTest","email":"fail@test.com","planId":1}'
+# Respuesta: HTTP 400 - {"error":"El plan seleccionado no esta activo."}
+
+# Reactivar plan
+curl -X PUT http://localhost:38080/api/plans/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Mensual","price":49.99,"durationMonths":1,"active":true}'
+# Respuesta: {"id":1,"name":"Mensual","price":49.99,"durationMonths":1,"active":true}
+```
 
 ---
 

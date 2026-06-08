@@ -6,6 +6,7 @@ metadata:
   labels:
     app: gym-alerts
     monitoring: enabled
+    release: kube-prometheus-stack
 spec:
   groups:
     - name: gym-services
