@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gym-plans-api
+  namespace: gym-system
+  labels:
+    app: gym-plans-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gym-plans-api
+  template:
+    metadata:
+      labels:
+        app: gym-plans-api
+    spec:
+      containers:
+        - name: gym-plans-api
+          image: gym-plans-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: ARTIFICIAL_DELAY_MS
+              value: "0"
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gym-members-api
+  namespace: gym-system
+  labels:
+    app: gym-members-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gym-members-api
+  template:
+    metadata:
+      labels:
+        app: gym-members-api
+    spec:
+      containers:
+        - name: gym-members-api
+          image: gym-members-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: GYM_PLANS_API_URL
+              value: "http://gym-plans-api.gym-system.svc.cluster.local:8080"
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"

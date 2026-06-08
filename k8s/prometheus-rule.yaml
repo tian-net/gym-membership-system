@@ -1,0 +1,47 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gym-alerts
+  namespace: gym-system
+  labels:
+    app: gym-alerts
+    monitoring: enabled
+spec:
+  groups:
+    - name: gym-services
+      rules:
+        - alert: GymPlansApiDown
+          expr: up{job="gym-plans-api"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Gym Plans API esta caido"
+            description: "El servicio de planes del gimnasio no responde desde hace mas de 1 minuto."
+
+        - alert: GymMembersApiDown
+          expr: up{job="gym-members-api"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Gym Members API esta caido"
+            description: "El servicio de miembros del gimnasio no responde desde hace mas de 1 minuto."
+
+        - alert: AltaTasaDeErroresEnRegistro
+          expr: rate(gym_members_registration_errors_total[5m]) > 0.5
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Alta tasa de errores en registro de miembros"
+            description: "Se detectaron errores en el registro de miembros. Puede que el servicio de planes no este disponible."
+
+        - alert: LatenciaAltaEnPlanes
+          expr: histogram_quantile(0.95, rate(gym_plans_request_duration_seconds_bucket[5m])) > 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Latencia alta en consulta de planes"
+            description: "El percentil 95 de latencia en planes supera 1 segundo. Posible degradacion del servicio."

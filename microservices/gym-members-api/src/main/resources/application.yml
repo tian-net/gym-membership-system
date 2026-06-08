@@ -1,0 +1,25 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: gym-members-api
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health, prometheus
+      path-mapping:
+        prometheus: metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: gym-members-api
+
+gym:
+  plans-api:
+    url: http://gym-plans-api:8080

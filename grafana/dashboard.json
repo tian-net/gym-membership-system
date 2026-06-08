@@ -1,0 +1,92 @@
+{
+  "title": "Gym Membership System",
+  "uid": "gym-membership-dashboard",
+  "version": 1,
+  "tags": ["gym", "microservices", "prometheus"],
+  "timezone": "browser",
+  "schemaVersion": 27,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Estado de servicios",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "up{application=\"gym-plans-api\"}", "legendFormat": "gym-plans-api"},
+        {"expr": "up{application=\"gym-members-api\"}", "legendFormat": "gym-members-api"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{"color": "red", "value": 0}, {"color": "green", "value": 1}]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Tasa de requests por minuto",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0},
+      "targets": [
+        {"expr": "rate(gym_requests_total{servicio=\"gym-plans-api\"}[1m])", "legendFormat": "Plans API"},
+        {"expr": "rate(gym_members_registered_total{servicio=\"gym-members-api\"}[1m])", "legendFormat": "Members registrados"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Planes activos",
+      "type": "gauge",
+      "gridPos": {"h": 8, "w": 4, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "gym_active_plans{servicio=\"gym-plans-api\"}", "legendFormat": "Planes activos"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Miembros activos",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 16, "y": 0},
+      "targets": [
+        {"expr": "gym_active_members{servicio=\"gym-members-api\"}", "legendFormat": "Miembros activos"}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Latencia P95 de planes",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, rate(gym_plans_request_duration_seconds_bucket[5m]))", "legendFormat": "P95"}
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Errores en registro de miembros",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [
+        {"expr": "rate(gym_members_registration_errors_total[5m])", "legendFormat": "Errores/s"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Delay artificial configurado",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 6, "x": 0, "y": 16},
+      "targets": [
+        {"expr": "gym_plans_api_delay_ms", "legendFormat": "Delay ms"}
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Planes creados totales",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 6, "x": 6, "y": 16},
+      "targets": [
+        {"expr": "gym_plans_created_total", "legendFormat": "Planes creados"}
+      ]
+    }
+  ]
+}
