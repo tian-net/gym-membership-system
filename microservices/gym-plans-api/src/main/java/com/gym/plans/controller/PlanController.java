@@ -36,6 +36,7 @@ public class PlanController {
         this.planRequestTimer = Timer.builder("gym.plans.request.duration")
                 .description("Duracion de peticiones de planes")
                 .tag("servicio", "gym-plans-api")
+                .publishPercentileHistogram(true)
                 .register(meterRegistry);
 
         this.requestCounter = Counter.builder("gym.requests.total")

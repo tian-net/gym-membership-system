@@ -20,6 +20,8 @@ spec:
           targetLabel: pod
         - sourceLabels: [__meta_kubernetes_namespace]
           targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_pod_label_app]
+          targetLabel: application
   namespaceSelector:
     matchNames:
       - gym-system
@@ -46,6 +48,8 @@ spec:
           targetLabel: pod
         - sourceLabels: [__meta_kubernetes_namespace]
           targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_pod_label_app]
+          targetLabel: application
   namespaceSelector:
     matchNames:
       - gym-system
